@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Data & Models
+employee_promotion_prediction.csv
+top_features.csv
+
+# Artifacts
+*.joblib
+!model.joblib
+!scaler.joblib
+!label_encoders.joblib
+!features.joblib
+
+# OS
+.DS_Store
+Thumbs.db

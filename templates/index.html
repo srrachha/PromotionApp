@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromoPulse AI | Simplified Employee Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .section-title {
+            grid-column: 1 / -1;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #818cf8;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PromoPulse AI</h1>
+            <p class="subtitle">Streamlined Promotion Likelihood Analysis</p>
+        </header>
+
+        <div class="main-card">
+            <p style="color: var(--text-secondary); text-align: center; margin-bottom: 2rem;">
+                Enter the most critical performance and role metrics below for a precision prediction.
+            </p>
+
+            <form id="predictionForm">
+                <div class="grid-layout">
+                    <div class="section-title">Performance Metrics</div>
+                    <div class="input-group">
+                        <label>Current Performance Score (%)</label>
+                        <input type="number" name="performance_score" value="85" min="0" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label>KPI Achievement Rate (%)</label>
+                        <input type="number" name="kpi_achievement_percent" value="90" min="0" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label>Skill Assessment Score</label>
+                        <input type="number" name="skill_assessment_score" value="88" min="0" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label>Projects Completed</label>
+                        <input type="number" name="projects_completed" value="12">
+                    </div>
+
+                    <div class="section-title">Leadership & Role</div>
+                    <div class="input-group">
+                        <label>Leadership Score (1-5)</label>
+                        <input type="number" name="leadership_score" value="4" step="0.1" min="1" max="5">
+                    </div>
+                    <div class="input-group">
+                        <label>Innovation Score (1-5)</label>
+                        <input type="number" name="innovation_score" value="3.5" step="0.1" min="1" max="5">
+                    </div>
+                    <div class="input-group">
+                        <label>Department</label>
+                        <select name="department">
+                            <option>Engineering</option><option>Finance</option><option>HR</option>
+                            <option>Marketing</option><option>Operations</option><option>Sales</option><option>Support</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Education Level</label>
+                        <select name="education_level">
+                            <option>Bachelor</option><option>Master</option><option>PhD</option>
+                        </select>
+                    </div>
+
+                    <div class="section-title">Workload & Tenure</div>
+                    <div class="input-group">
+                        <label>Avg Monthly Hours</label>
+                        <input type="number" name="avg_monthly_hours" value="160">
+                    </div>
+                    <div class="input-group">
+                        <label>Years Since Last Promotion</label>
+                        <input type="number" name="years_since_last_promotion" value="2">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="predict-btn">
+                        <span>Run AI Analysis</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </button>
+                </div>
+            </form>
+
+            <div id="result" class="result-card">
+                <div id="badge" class="result-badge"></div>
+                <p id="probability" style="color: var(--text-secondary)"></p>
+                <div id="explanation" style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
+                    Based on historical organizational patterns and performance correlations.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
